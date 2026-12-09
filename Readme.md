@@ -1,37 +1,40 @@
 # docs_skills
 
-AI コーディングエージェント用の共用 docs（instructions と skills）を検討し、各プロジェクトへ配る。
+Shared docs for AI coding agents (instructions and skills), with install scripts that distribute them to projects.
+Project-dependent values are written as `{key}` placeholders and resolved through a table that install adds to each
+agent's entry file.
 
-検討をしやすくするため、文書は日本語で書く。
+## Layout
 
-## 構成
+| Path | Contents |
+| --- | --- |
+| `instructions/` | Instructions for every agent. Those with `applyTo` in their frontmatter apply only to matching files |
+| `skills/` | Skills that agents load when needed (`<name>/SKILL.md`) |
+| `agents/` | Per-agent settings: where files go (`agent.conf`) and the text at the top of the entry file (`header.md`) |
+| `templates/agent-config.yaml` | Template of the project-side config |
+| `install/` | Install scripts (`install.sh`, `install.ps1`) |
 
-- `instructions/`: すべてのエージェントの入口ファイルに載せる共通の指示
-- `skills/`: エージェントが必要なときに読み込む skills（`<name>/SKILL.md`）
-- `agents/`: エージェントごとの設定（`agent.conf` に入口ファイルと skills の配置先、`header.md` に先頭に載せる文）
-- `templates/agent-config.yaml`: プロジェクト側に置く設定の雛形
-- `install/`: プロジェクトへ配る install スクリプト
+## Installing Into a Project
 
-## プロジェクトへの install
-
-1. `templates/agent-config.yaml` をプロジェクトのルートに `.agent-config.yaml` としてコピーし、値を埋める
-2. install を実行する
+1. Copy `templates/agent-config.yaml` to the project root as `.agent-config.yaml` and fill in the values.
+2. Run install:
 
    ```sh
    install/install.sh path/to/project
    ```
 
-   Windows では `pwsh install/install.ps1 path/to/project` を使う
-3. 生成された入口ファイル、skills、`.agent-config.yaml` をプロジェクトでコミットする
+   On Windows, run `pwsh install/install.ps1 path/to/project`.
+3. Commit the generated files and `.agent-config.yaml` in the project.
 
-値を変えたときや、このリポジトリの docs を更新したときは install をやり直す。
+Re-run install when a value changes or when the docs in this repository are updated.
 
-## placeholder
+## Writing Shared Docs
 
-プロジェクトや環境に依存する値は、本文に `{formatter_command}` のような placeholder で書く。
-install は placeholder を置換せず、入口ファイルの Project facts の表に値を載せる。エージェントはその表で読み替える。
+- Write a project-dependent value as `{key}`, and add the key with a comment to `templates/agent-config.yaml`.
+- `{key}` is reserved for these placeholders. Write other template variables as `<name>`, such as
+  `docs/plan/<timestamp>_<plan_name>.md`.
 
-## このリポジトリ自身の指示ファイル
+## This Repository's Own Instructions
 
-- `.github/copilot-instructions.md`: GitHub Copilot 用のメタガイドライン
-- `CLAUDE.md`: Claude Code 用の入口。Copilot 用の指示ファイルを読み込み、このプロジェクト固有の上書き（文書を日本語で書くことなど）を加える
+This repository installs its own docs: `CLAUDE.md`, `.github/copilot-instructions.md`, `.claude/` and the generated
+files under `.github/` come from `.agent-config.yaml`. Edit the sources and run `install/install.sh` to update them.

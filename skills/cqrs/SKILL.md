@@ -1,8 +1,8 @@
 ---
 name: cqrs
-description: CQRS（コマンドとクエリの分離）で設計、実装するときに使う。コマンド、イベント、読み取りモデルの分け方をまとめる。
+description: Use when designing or implementing with CQRS (command query responsibility segregation). Collects how to split commands, events, and read models.
 ---
 
 # CQRS
 
-- コマンドは状態を変え、値を返さない。クエリは状態を変えない
+- Commands change state and return no value; queries never change state

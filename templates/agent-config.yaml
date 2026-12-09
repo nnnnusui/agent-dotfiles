@@ -1,24 +1,41 @@
-# プロジェクトのルートに .agent-config.yaml として置き、コミットする。
-# 書式は次の範囲の YAML に限る:
-#   - agents、instructions、skills はインライン形式のリスト
-#   - facts は 2 文字インデントの `key: value`（値は 1 行、引用符は任意）
+# Copy to .agent-config.yaml at the project root and commit it.
+# Only this subset of YAML is supported:
+#   - agents, instructions and skills are inline lists
+#   - facts is a mapping of `key: value` indented by two spaces (one-line values, quotes optional)
+# Trailing comments are not supported: `#` after a value is part of the value.
 
-# 入口ファイルを生成するエージェント（agents/ 以下のディレクトリ名）
+# Agents to install for (directory names under agents/)
 agents: [claude, codex, copilot]
 
-# 入口ファイルに載せる instructions（instructions/ 以下のファイル名から .md を除いたもの）。
-# この順に並べる。省略するとすべてをファイル名の順に載せる
-instructions: [general, coding-principles, architecture, security, communication]
+# Instructions to install (file names under instructions/ without .md), in this order.
+# Instructions with applyTo are installed as scoped instructions. Omit to install all, in file name order.
+instructions: [general, documentation, documentation-structure, implementation-plans, git, coding-principles, architecture, security, communication, initialization, tsdoc-scope, tsx-styling, component-module-boundaries]
 
-# 配置する skills（skills/ 以下のディレクトリ名）
-skills: [typescript, git]
+# Skills to install (directory names under skills/)
+skills: [plan-branch, typescript]
 
-# 共用 docs の {key} に対応する値
+# Values for the {key} placeholders in the shared docs
 facts:
-  test_command: pnpm test
-  formatter_command: pnpm lint
+  # documentation: language of documents
+  documentation_language: English
+  # documentation, architecture: document of structure, flow and design decisions
   architecture_doc: docs/ARCHITECTURE.md
-  response_language: 日本語
+  # documentation: document of tasks and roadmap
+  todo_doc: docs/TODO.md
+  # git: the code whose new features get no emoji-prefix
+  main_code: the application's main code in `src/`
+  # coding-principles: formatter and linter
+  formatter_command: pnpm lint
+  # communication: language of replies
+  response_language: Japanese
+  # component-module-boundaries: glob of shared component modules (frontmatter: substituted at install)
+  shared_components_glob: packages/shared-web/src/components/**/*.{ts,tsx}
+  # tsx-styling: documentation of the JSX class lint plugin
+  jsx_class_plugin_doc: packages/_eslint-plugin-jsx-class/README.md
+  # plan-branch: lint command whose exit code verifies a step
+  lint_command: pnpm lint
+  # plan-branch: document that describes how to deploy to and check the test environment
+  test_environment_doc: docs/testing.md
+  # typescript
   package_manager: pnpm
   typecheck_command: pnpm tsc --noEmit
-  commit_message_language: 英語

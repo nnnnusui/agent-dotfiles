@@ -1,4 +1,3 @@
-# コーディングの原則
+# Coding Principles
 
-- 変更の前にフォーマッタとリンタを通す: `{formatter_command}`
-- 公開 API にはその言語の標準形式で doc comment を書く
+- Run the formatter and the linter before finishing a change: `{formatter_command}`

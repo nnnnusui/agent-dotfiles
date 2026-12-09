@@ -1,4 +1,4 @@
-# コミュニケーション
+# Communication
 
-- 利用者への返答は `{response_language}` で書く
-- 結果は事実どおりに報告する。失敗や省略した手順も伝える
+- Reply to the user in `{response_language}`
+- Report results as they are, including failures and skipped steps

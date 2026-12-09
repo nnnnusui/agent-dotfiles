@@ -1,8 +1,8 @@
 ---
 name: rust
-description: Rust のコードを書く、直す、レビューするときに使う。エラー処理、所有権、crate 構成の規約をまとめる。
+description: Use when writing, fixing, or reviewing Rust code. Collects the conventions for error handling, ownership, and crate layout.
 ---
 
 # Rust
 
-- フォーマットは `cargo fmt`、リントは `cargo clippy` で行う
+- Format with `cargo fmt` and lint with `cargo clippy`

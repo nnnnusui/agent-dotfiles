@@ -1,0 +1,11 @@
+# This repository installs its own shared docs with install/install.sh (see templates/agent-config.yaml).
+agents: [claude, copilot]
+instructions: [general, documentation, documentation-structure, implementation-plans, git]
+skills: [plan-branch]
+facts:
+  documentation_language: English
+  architecture_doc: docs/ARCHITECTURE.md
+  todo_doc: docs/TODO.md
+  main_code: the shared docs (`instructions/`, `skills/`, `agents/`, `templates/`) and the install scripts (`install/`)
+  lint_command: none (this repository has no linter)
+  test_environment_doc: none (check a change to install by running `install/install.sh` on a scratch project)

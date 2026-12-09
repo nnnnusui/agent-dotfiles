@@ -1,4 +1,4 @@
-# セキュリティ
+# Security
 
-- 秘密情報（トークン、鍵、`.env` など）をコミットしない
-- 外部サービスへ送る内容に、利用者の個人情報を含めない
+- Never commit secrets such as tokens, keys, or `.env` files
+- Never include the user's personal information in what is sent to external services

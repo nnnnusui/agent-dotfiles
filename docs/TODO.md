@@ -1,7 +1,8 @@
 # TODO
 
-- [ ] instructions と skills の本文を検討して書く（今は雛形）
-- [ ] hooks や settings.json など、機械が読むファイルの配布と placeholder の置換に対応する
-- [ ] コードブロックの外で `{}` を文字どおりに書くためのエスケープを決める
-- [ ] `install.ps1` を Windows の PowerShell 5.1 と pwsh で動かして確かめる
-- [ ] skills の配置先（`.agents/skills`、`.github/skills`）が各エージェントの現在の仕様と合っているか確かめる
+- [ ] Write the bodies of the skeleton instructions and skills (`coding-principles`, `architecture`, `security`,
+      `communication`, `typescript`, `rust`, `cqrs`)
+- [ ] Distribute other files read by tools, such as hooks and `settings.json`, with placeholder substitution
+- [ ] Remove skill directories that an earlier install copied but that are no longer selected
+- [ ] Run `install.ps1` on Windows PowerShell 5.1 and pwsh
+- [ ] Check that the skills directories (`.agents/skills`, `.github/skills`) match the current specs of each agent

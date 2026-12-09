@@ -1,11 +1,11 @@
 ---
 name: typescript
-description: TypeScript のコードを書く、直す、レビューするときに使う。型の付け方、モジュール構成、テストの書き方の規約をまとめる。
+description: Use when writing, fixing, or reviewing TypeScript code. Collects the conventions for types, module layout, and tests.
 ---
 
 # TypeScript
 
-- パッケージマネージャは `{package_manager}` を使う
-- 型検査は `{typecheck_command}` で行う
+- Use `{package_manager}` as the package manager
+- Check types with `{typecheck_command}`
 
-詳しい規約は `references/` 以下に置く。
+Put detailed conventions under `references/`.
