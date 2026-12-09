@@ -2,8 +2,7 @@
 
 ## 目的
 
-AI コーディングエージェント用の共用 docs（instructions と skills）をこのリポジトリに置き、
-各プロジェクトへ install できるようにする。
+AI コーディングエージェント用の共用 docs（instructions と skills）をこのリポジトリに置き、 各プロジェクトへ install できるようにする。
 
 ## 方針
 

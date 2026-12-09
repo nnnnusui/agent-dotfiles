@@ -1,8 +1,6 @@
 # docs_skills
 
-Shared docs for AI coding agents (instructions and skills), with install scripts that distribute them to projects.
-Project-dependent values are written as `{{project.<key>}}` placeholders and resolved through a table that install adds to each
-agent's entry file.
+Shared docs for AI coding agents (instructions and skills), with install scripts that distribute them to projects. Project-dependent values are written as `{{project.<key>}}` placeholders and resolved through a table that install adds to each agent's entry file.
 
 ## Layout
 
@@ -30,13 +28,10 @@ Re-run install when a value changes or when the docs in this repository are upda
 
 ## Writing Shared Docs
 
-- Write a project-dependent value as `{{project.<key>}}`, with `<key>` in lowercase snake_case and no spaces, and add
-  the key with a comment to `templates/agent-config.yaml`.
+- Write a project-dependent value as `{{project.<key>}}`, with `<key>` in lowercase snake_case and no spaces, and add the key with a comment to `templates/agent-config.yaml`.
 - Write other template variables as `<name>`, such as `docs/plan/<timestamp>_<plan_name>.md`.
-- In frontmatter, quote a value that contains a placeholder (`applyTo: "{{project.<key>}}"`), since an unquoted `{{`
-  starts a YAML mapping.
+- In frontmatter, quote a value that contains a placeholder (`applyTo: "{{project.<key>}}"`), since an unquoted `{{` starts a YAML mapping.
 
 ## This Repository's Own Instructions
 
-This repository installs its own docs: `CLAUDE.md`, `.github/copilot-instructions.md`, `.claude/` and the generated
-files under `.github/` come from `.agent-config.yaml`. Edit the sources and run `install/install.sh` to update them.
+This repository installs its own docs: `CLAUDE.md`, `.github/copilot-instructions.md`, `.claude/` and the generated files under `.github/` come from `.agent-config.yaml`. Edit the sources and run `install/install.sh` to update them.

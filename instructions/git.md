@@ -33,15 +33,10 @@ Created with AI (GPT-4.1) in GitHub Copilot
 
 ### Rules
 
-- Write commit messages in English, with no Japanese text. Show a Japanese translation in your reply instead, when
-  helpful.
-- **Emoji-prefix:** use none for changes that add new features to {{project.main_code}} (excluding tests, stories, and
-  other supporting code). Otherwise, use one prefix defined in `.gitmessage`, in the `:emoji:` format.
+- Write commit messages in English, with no Japanese text. Show a Japanese translation in your reply instead, when helpful.
+- **Emoji-prefix:** use none for changes that add new features to {{project.main_code}} (excluding tests, stories, and other supporting code). Otherwise, use one prefix defined in `.gitmessage`, in the `:emoji:` format.
 - Keep the first line concise.
 - Use `*` as the model name when the underlying AI model name is not available.
-- Add details only when the change is not self-explanatory. Write them as a bulleted list of what the diff cannot tell:
-  the rationale, the overview, and the intent. When the change adds a document that explains itself, such as a plan,
-  list only its intent.
-- End the message with the details, or with the third line when there are none; do not add trailers such as
-  `Co-Authored-By` or `Generated with`.
+- Add details only when the change is not self-explanatory. Write them as a bulleted list of what the diff cannot tell: the rationale, the overview, and the intent. When the change adds a document that explains itself, such as a plan, list only its intent.
+- End the message with the details, or with the third line when there are none; do not add trailers such as `Co-Authored-By` or `Generated with`.
 - Use technically accurate wording.
