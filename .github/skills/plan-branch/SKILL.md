@@ -35,9 +35,7 @@ For each step:
 3. Run the test cases that apply (see below), and record their results.
 4. Tick the step in the plan.
 5. Commit the step's changes (one commit per step; split a large step into meaningful commits).
-6. Check the commit message against the commit message rules of the Git instructions (`git log -1 --format=%B`): the
-   emoji prefix from `.gitmessage` or none, the empty second line, the exact `Created with AI (...) in ...` third line,
-   details as bullets of intent only, English only. Amend it if anything is off.
+6. Check the commit message (`git log -1 --format=%B`) against the Git instructions, and amend it if anything is off.
 
 Never commit outside the branch, never push before **Publish**, and leave unrelated changes in the working tree
 uncommitted.

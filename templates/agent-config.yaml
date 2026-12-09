@@ -9,7 +9,7 @@ agents: [claude, codex, copilot]
 
 # Instructions to install (file names under instructions/ without .md), in this order.
 # Instructions with applyTo are installed as scoped instructions. Omit to install all, in file name order.
-instructions: [general, documentation, documentation-structure, implementation-plans, git, coding-principles, architecture, security, communication, initialization, tsdoc-scope, tsx-styling, component-module-boundaries]
+instructions: [general, documentation, documentation-structure, implementation-plans, git, coding-principles, security, communication, initialization, tsdoc-scope, tsx-styling, component-module-boundaries]
 
 # Skills to install (directory names under skills/)
 skills: [plan-branch, typescript]
@@ -18,7 +18,7 @@ skills: [plan-branch, typescript]
 project:
   # documentation: language of documents
   documentation_language: English
-  # documentation, architecture: document of structure, flow and design decisions
+  # documentation: document of structure, flow and design decisions
   architecture_doc: docs/ARCHITECTURE.md
   # documentation: document of tasks and roadmap
   todo_doc: docs/TODO.md
