@@ -1,0 +1,24 @@
+# プロジェクトのルートに .agent-config.yaml として置き、コミットする。
+# 書式は次の範囲の YAML に限る:
+#   - agents、instructions、skills はインライン形式のリスト
+#   - facts は 2 文字インデントの `key: value`（値は 1 行、引用符は任意）
+
+# 入口ファイルを生成するエージェント（agents/ 以下のディレクトリ名）
+agents: [claude, codex, copilot]
+
+# 入口ファイルに載せる instructions（instructions/ 以下のファイル名から .md を除いたもの）。
+# この順に並べる。省略するとすべてをファイル名の順に載せる
+instructions: [general, coding-principles, architecture, security, communication]
+
+# 配置する skills（skills/ 以下のディレクトリ名）
+skills: [typescript, git]
+
+# 共用 docs の {key} に対応する値
+facts:
+  test_command: pnpm test
+  formatter_command: pnpm lint
+  architecture_doc: docs/ARCHITECTURE.md
+  response_language: 日本語
+  package_manager: pnpm
+  typecheck_command: pnpm tsc --noEmit
+  commit_message_language: 英語
