@@ -72,7 +72,7 @@ Created with AI (GPT-4.1) in GitHub Copilot
 
 #### Rules
 
-- Write commit messages in {{project.commit_message_language}}, with no text in other languages. Show a Japanese translation in your reply instead, when helpful.
+- Write commit messages in {{project.commit_message_language}}, with no text in other languages. When {{project.response_language}} differs, show a translation into {{project.response_language}} in your reply instead.
 - **Emoji-prefix:** use none for changes that add new features to {{project.main_code}} (excluding tests, stories, and other supporting code). Otherwise, use one prefix defined in `.gitmessage`, in the `:emoji:` format.
 - Keep the first line concise.
 - Use `*` as the model name when the underlying AI model name is not available.
@@ -88,6 +88,7 @@ Read each `{{project.<key>}}` in these instructions and in the skills as the val
 | --- | --- |
 | `documentation_language` | English |
 | `commit_message_language` | English |
+| `response_language` | Japanese |
 | `architecture_doc` | docs/ARCHITECTURE.md |
 | `todo_doc` | docs/TODO.md |
 | `main_code` | the shared docs (`instructions/`, `skills/`, `agents/`, `templates/`) and the install scripts (`install/`) |

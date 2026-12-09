@@ -5,6 +5,7 @@ skills: [plan-branch]
 project:
   documentation_language: English
   commit_message_language: English
+  response_language: Japanese
   architecture_doc: docs/ARCHITECTURE.md
   todo_doc: docs/TODO.md
   main_code: the shared docs (`instructions/`, `skills/`, `agents/`, `templates/`) and the install scripts (`install/`)

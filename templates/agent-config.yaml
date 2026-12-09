@@ -28,7 +28,7 @@ project:
   main_code: the application's main code in `src/`
   # coding-principles: formatter and linter
   formatter_command: pnpm lint
-  # communication: language of replies
+  # communication, git: language of replies, including translations of commit messages
   response_language: Japanese
   # component-module-boundaries: glob of shared component modules (frontmatter: substituted at install)
   shared_components_glob: packages/shared-web/src/components/**/*.{ts,tsx}
