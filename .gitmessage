@@ -30,3 +30,5 @@
 # └ New version
 #:lipstick: 
 # └ Add or update UI and style files
+#:test_tube: 
+# └ Add or update tests
