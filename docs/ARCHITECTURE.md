@@ -1,16 +1,16 @@
 # Architecture
 
 install reads the project's `.agent-config.yaml` and writes each agent's files from the shared docs. Values stay as
-`{key}` in the bodies and are resolved through the Project facts table in the entry file, so the distributed docs are
-the same in every project.
+`{{project.<key>}}` in the bodies and are resolved through the Project Settings table in the entry file, so the distributed
+docs are the same in every project.
 
 ```text
 docs_skills                               project
 ├── agents/<agent>/header.md  ─┐
 ├── instructions/*.md          ├─ install ─→ entry file (AGENTS.md, ...): generated block
-│     (no applyTo)            ─┘              └─ Project facts table ← facts in .agent-config.yaml
+│     (no applyTo)            ─┘              └─ Project Settings table ← project in .agent-config.yaml
 ├── instructions/*.md          ── install ─→ rules directory of the agent, or the entry file
-│     (with applyTo)                          (frontmatter {key} substituted)
+│     (with applyTo)                          (frontmatter placeholders substituted)
 └── skills/<name>/             ── install ─→ skills directory of the agent
 ```
 
@@ -18,18 +18,25 @@ docs_skills                               project
 
 ### Placeholders Resolved Through a Table
 
-install does not substitute `{key}` in bodies; it lists the values in the entry file's Project facts table.
+install does not substitute placeholders in bodies; it lists the values in the entry file's Project Settings table.
 
 - The entry file is always in context, so the table also resolves placeholders in skills, which load only when needed.
 - The distributed docs are identical across projects, which keeps updates and diffs simple.
 - A missing value can be written as "none" with a reason, and the agent adapts to the context.
 
-Files read by tools cannot use the table, so install substitutes `{key}` there. Today this applies to the frontmatter of
+Files read by tools cannot use the table, so install substitutes placeholders there. Today this applies to the frontmatter of
 scoped instructions (`applyTo`, `description`).
 
-`{key}` is reserved for these placeholders; other template variables are written as `<name>`. Before writing anything,
-install fails if a `{key}` outside fenced code blocks has no value. Inside fenced code blocks it only warns, since code
-may use braces itself.
+### Placeholder Syntax
+
+Placeholders are written as `{{project.<key>}}`. Single braces appear in ordinary code, such as Rust format strings and
+Python f-strings, while `{{...}}` appears only in template languages, which usually put spaces inside the braces. The
+`project.` namespace also tells an agent reading a skill alone that the value depends on the project and is in the
+Project Settings table. Other template variables are written as `<name>`.
+
+Before writing anything, install fails if a placeholder outside fenced code blocks has no value, or if a `{{...}}` that
+mentions `project` is not exactly in the placeholder form, which catches typos such as `{{ project.key }}`. Inside fenced
+code blocks both only produce a warning, since code may use the same braces itself.
 
 ### Generated Entry Files
 

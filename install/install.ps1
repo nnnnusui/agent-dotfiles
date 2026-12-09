@@ -7,10 +7,11 @@ Same behavior as install/install.sh. Reads PROJECT_DIR/.agent-config.yaml
 (see templates/agent-config.yaml), then for each agent writes the generated block into its
 entry file, writes the scoped instructions (those with `applyTo` in their frontmatter) in the
 agent's format, and copies the selected skills into its skills directory.
-Bodies keep `{key}`: agents resolve it through the Project facts table. Frontmatter is read by
-tools, so `{key}` in the frontmatter of scoped instructions is substituted.
-Every `{key}` outside fenced code blocks must have a value in `facts`; keys missing inside
-fenced code blocks only produce a warning, since code may use braces itself.
+Bodies keep `{{project.<key>}}`: agents resolve it through the Project Settings table. Frontmatter
+is read by tools, so `{{project.<key>}}` in the frontmatter of scoped instructions is substituted.
+Every `{{project.<key>}}` outside fenced code blocks must have a value in `project`, and every
+`{{...project...}}` must be written in that exact form; inside fenced code blocks these only
+produce a warning, since code may use the same braces itself.
 
 .EXAMPLE
 pwsh install/install.ps1 ../my-project
@@ -62,7 +63,7 @@ if (-not (Test-Path $Config -PathType Leaf)) {
 # Parses the restricted YAML subset described in templates/agent-config.yaml.
 $lists = @{ agents = @(); skills = @(); instructions = @() }
 $hasInstructions = $false
-$facts = [ordered]@{}
+$settings = [ordered]@{}
 $section = ''
 $lineNo = 0
 foreach ($line in (Read-Lines $Config)) {
@@ -72,9 +73,9 @@ foreach ($line in (Read-Lines $Config)) {
     $section = ''
     $key = $Matches[1]
     $value = $Matches[2].Trim()
-    if ($key -eq 'facts') {
-      if ($value -ne '') { Fail "$Config line ${lineNo}: facts must be a mapping on the following lines" }
-      $section = 'facts'
+    if ($key -eq 'project') {
+      if ($value -ne '') { Fail "$Config line ${lineNo}: project must be a mapping on the following lines" }
+      $section = 'project'
       continue
     }
     if ($lists.ContainsKey($key)) {
@@ -90,8 +91,8 @@ foreach ($line in (Read-Lines $Config)) {
     }
     Fail "$Config line ${lineNo}: unknown key: $key"
   }
-  if ($section -eq 'facts' -and $line -match '^  ([a-z][a-z0-9_]*):(.*)$') {
-    $facts[$Matches[1]] = Remove-Quotes $Matches[2].Trim()
+  if ($section -eq 'project' -and $line -match '^  ([a-z][a-z0-9_]*):(.*)$') {
+    $settings[$Matches[1]] = Remove-Quotes $Matches[2].Trim()
     continue
   }
   Fail "$Config line ${lineNo}: unsupported line: $line"
@@ -132,9 +133,9 @@ function Get-Demoted($Lines, [string]$Prefix) {
   }
 }
 
-# Returns the text with every `{key}` that has a value in facts replaced by that value.
+# Returns the text with every `{{project.<key>}}` that has a value in project replaced by that value.
 function Get-Substituted([string]$Text) {
-  foreach ($key in $facts.Keys) { $Text = $Text.Replace("{$key}", $facts[$key]) }
+  foreach ($key in $settings.Keys) { $Text = $Text.Replace("{{project.$key}}", $settings[$key]) }
   return $Text
 }
 
@@ -199,13 +200,18 @@ foreach ($file in $sources) {
   foreach ($line in (Read-Lines $file)) {
     $n++
     if ($line -match $FenceRegex) { $fenced = -not $fenced; continue }
-    foreach ($m in [regex]::Matches($line, '\{([a-z][a-z0-9_]*)\}')) {
-      $key = $m.Groups[1].Value
-      if ($facts.Contains($key)) { continue }
-      if ($fenced) {
-        [Console]::Error.WriteLine("warning: ${relative}:${n}: no value for {$key} in facts (inside a code block)")
+    foreach ($m in [regex]::Matches($line, '\{\{[^{}]*project[^{}]*\}\}')) {
+      $token = $m.Value
+      if ($token -cmatch '^\{\{project\.([a-z][a-z0-9_]*)\}\}$') {
+        if ($settings.Contains($Matches[1])) { continue }
+        $message = "no value for $token in .agent-config.yaml"
       } else {
-        [Console]::Error.WriteLine("error: ${relative}:${n}: no value for {$key} in facts")
+        $message = "$token is not in the form {{project.<key>}} (lowercase snake_case, no spaces)"
+      }
+      if ($fenced) {
+        [Console]::Error.WriteLine("warning: ${relative}:${n}: $message (inside a code block)")
+      } else {
+        [Console]::Error.WriteLine("error: ${relative}:${n}: $message")
         $missing = $true
       }
     }
@@ -278,14 +284,14 @@ function Get-BlockLines([string]$Agent) {
       ''
     }
   }
-  '## Project facts'
+  '## Project Settings'
   ''
-  'Read each `{key}` in these instructions and in the skills as the value in this table.'
+  'Read each `{{project.<key>}}` in these instructions and in the skills as the value of `<key>` in this table.'
   ''
   '| key | value |'
   '| --- | --- |'
-  foreach ($key in $facts.Keys) {
-    '| `{0}` | {1} |' -f $key, ($facts[$key] -replace '\|', '\|')
+  foreach ($key in $settings.Keys) {
+    '| `{0}` | {1} |' -f $key, ($settings[$key] -replace '\|', '\|')
   }
   $EndMarker
 }

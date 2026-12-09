@@ -1,7 +1,7 @@
 # Copy to .agent-config.yaml at the project root and commit it.
 # Only this subset of YAML is supported:
 #   - agents, instructions and skills are inline lists
-#   - facts is a mapping of `key: value` indented by two spaces (one-line values, quotes optional)
+#   - project is a mapping of `key: value` indented by two spaces (one-line values, quotes optional)
 # Trailing comments are not supported: `#` after a value is part of the value.
 
 # Agents to install for (directory names under agents/)
@@ -14,8 +14,8 @@ instructions: [general, documentation, documentation-structure, implementation-p
 # Skills to install (directory names under skills/)
 skills: [plan-branch, typescript]
 
-# Values for the {key} placeholders in the shared docs
-facts:
+# Values for the {{project.<key>}} placeholders in the shared docs
+project:
   # documentation: language of documents
   documentation_language: English
   # documentation, architecture: document of structure, flow and design decisions

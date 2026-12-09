@@ -42,7 +42,7 @@ Created with AI (Claude 3.5 Sonnet) in Cursor
 
 - Write commit messages in English.
 - **Emoji-prefix usage:**
-  - **No prefix** for changes that add new features to {main_code} (excluding tests, stories, and other supporting code).
+  - **No prefix** for changes that add new features to {{project.main_code}} (excluding tests, stories, and other supporting code).
   - If a valid emoji-prefix is defined in `.gitmessage`, add it at the beginning of the first line.
 - Use only one emoji-prefix.
 - Use the emoji-prefix as a placeholder in the `:emoji:` format.

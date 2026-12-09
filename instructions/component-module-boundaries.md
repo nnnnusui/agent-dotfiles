@@ -1,6 +1,6 @@
 ---
 description: "Keep shared component modules private by default and expose their supported API through index.tsx."
-applyTo: "{shared_components_glob}"
+applyTo: "{{project.shared_components_glob}}"
 ---
 
 # Component Module Boundaries

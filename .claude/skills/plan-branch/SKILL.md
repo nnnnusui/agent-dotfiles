@@ -30,7 +30,7 @@ whether to continue. Resume only after the user answers, following their decisio
 For each step:
 
 1. Implement it.
-2. Verify it: run `{lint_command}` and check its exit code (never trust a silent run), and run the specs related to
+2. Verify it: run `{{project.lint_command}}` and check its exit code (never trust a silent run), and run the specs related to
    the change.
 3. Run the test cases that apply (see below), and record their results.
 4. Tick the step in the plan.
@@ -49,7 +49,7 @@ it to `## Pending Checks` with what to check and why, and go on with the next st
 
 ## Test Cases
 
-You may check the change in the test environment yourself, as `{test_environment_doc}` describes: deploy it, start or
+You may check the change in the test environment yourself, as `{{project.test_environment_doc}}` describes: deploy it, start or
 restart it, run its commands, and read its logs for errors. Write each check as a test case in `## Test Cases` before
 running it, so the user can follow and repeat it:
 

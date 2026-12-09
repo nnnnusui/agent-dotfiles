@@ -1,3 +1,3 @@
 # Coding Principles
 
-- Run the formatter and the linter before finishing a change: `{formatter_command}`
+- Run the formatter and the linter before finishing a change: `{{project.formatter_command}}`

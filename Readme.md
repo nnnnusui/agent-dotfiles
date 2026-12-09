@@ -1,7 +1,7 @@
 # docs_skills
 
 Shared docs for AI coding agents (instructions and skills), with install scripts that distribute them to projects.
-Project-dependent values are written as `{key}` placeholders and resolved through a table that install adds to each
+Project-dependent values are written as `{{project.<key>}}` placeholders and resolved through a table that install adds to each
 agent's entry file.
 
 ## Layout
@@ -30,9 +30,11 @@ Re-run install when a value changes or when the docs in this repository are upda
 
 ## Writing Shared Docs
 
-- Write a project-dependent value as `{key}`, and add the key with a comment to `templates/agent-config.yaml`.
-- `{key}` is reserved for these placeholders. Write other template variables as `<name>`, such as
-  `docs/plan/<timestamp>_<plan_name>.md`.
+- Write a project-dependent value as `{{project.<key>}}`, with `<key>` in lowercase snake_case and no spaces, and add
+  the key with a comment to `templates/agent-config.yaml`.
+- Write other template variables as `<name>`, such as `docs/plan/<timestamp>_<plan_name>.md`.
+- In frontmatter, quote a value that contains a placeholder (`applyTo: "{{project.<key>}}"`), since an unquoted `{{`
+  starts a YAML mapping.
 
 ## This Repository's Own Instructions
 

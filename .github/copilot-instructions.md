@@ -20,7 +20,7 @@ propose it to the user instead of editing a generated block.
 
 ## Documentation
 
-Write all documentation in {documentation_language} unless explicitly specified otherwise.
+Write all documentation in {{project.documentation_language}} unless explicitly specified otherwise.
 For the structure of Markdown documents, follow the Documentation Structure instructions.
 
 ### Code Documentation
@@ -34,9 +34,9 @@ For the structure of Markdown documents, follow the Documentation Structure inst
 
 ### Project Documentation
 
-- `{architecture_doc}`: Application structure, flow, and design decisions
-- `{todo_doc}`: Project task tracking and roadmap
-- Keep `Readme.md` and `{architecture_doc}` concise and focused on current usage, workflows, and design constraints; do
+- `{{project.architecture_doc}}`: Application structure, flow, and design decisions
+- `{{project.todo_doc}}`: Project task tracking and roadmap
+- Keep `Readme.md` and `{{project.architecture_doc}}` concise and focused on current usage, workflows, and design constraints; do
   not use them as change logs or validation-history notes
 - Keep architecture documentation at the workflow/design level rather than describing source internals in detail
 - In every document, describe only the current behavior: when a change removes or moves behavior, delete its old
@@ -46,8 +46,8 @@ For the structure of Markdown documents, follow the Documentation Structure inst
 
 ### Documentation Updates
 
-- Update `{todo_doc}` when tasks change or complete
-- Update `{architecture_doc}` when structure or design changes
+- Update `{{project.todo_doc}}` when tasks change or complete
+- Update `{{project.architecture_doc}}` when structure or design changes
 
 ## Implementation Plans
 
@@ -100,7 +100,7 @@ Created with AI (Claude 3.5 Sonnet) in Cursor
 
 - Write commit messages in English.
 - **Emoji-prefix usage:**
-  - **No prefix** for changes that add new features to {main_code} (excluding tests, stories, and other supporting code).
+  - **No prefix** for changes that add new features to {{project.main_code}} (excluding tests, stories, and other supporting code).
   - If a valid emoji-prefix is defined in `.gitmessage`, add it at the beginning of the first line.
 - Use only one emoji-prefix.
 - Use the emoji-prefix as a placeholder in the `:emoji:` format.
@@ -119,9 +119,9 @@ Created with AI (Claude 3.5 Sonnet) in Cursor
 - Show Japanese translations of commit messages only in prompts, never in the commit message body itself.
 - Do not include Japanese text in the commit message body.
 
-## Project facts
+## Project Settings
 
-Read each `{key}` in these instructions and in the skills as the value in this table.
+Read each `{{project.<key>}}` in these instructions and in the skills as the value of `<key>` in this table.
 
 | key | value |
 | --- | --- |

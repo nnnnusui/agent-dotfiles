@@ -4,15 +4,16 @@
 # Usage: install/install.sh [PROJECT_DIR]
 #
 # Reads PROJECT_DIR/.agent-config.yaml (see templates/agent-config.yaml), then for each agent:
-#   - writes the generated block (header, instructions, Project facts table) into its entry file,
+#   - writes the generated block (header, instructions, Project Settings table) into its entry file,
 #     replacing an existing block between the markers and keeping the rest of the file
 #   - writes the scoped instructions (those with `applyTo` in their frontmatter) in the agent's format
 #   - copies the selected skills into its skills directory, replacing each skill directory
 #
-# Bodies keep `{key}`: agents resolve it through the Project facts table. Frontmatter is read by tools,
-# so `{key}` in the frontmatter of scoped instructions is substituted.
-# Before writing anything, every `{key}` outside fenced code blocks must have a value in `facts`;
-# keys missing inside fenced code blocks only produce a warning, since code may use braces itself.
+# Bodies keep `{{project.<key>}}`: agents resolve it through the Project Settings table. Frontmatter is read by
+# tools, so `{{project.<key>}}` in the frontmatter of scoped instructions is substituted.
+# Before writing anything, every `{{project.<key>}}` outside fenced code blocks must have a value in `project`,
+# and every `{{...project...}}` must be written in that exact form; inside fenced code blocks these only
+# produce a warning, since code may use the same braces itself.
 set -euo pipefail
 
 readonly BEGIN_MARKER='<!-- agent-config:begin -->'
@@ -30,7 +31,7 @@ warn() { printf 'warning: %s\n' "$*" >&2; }
 [[ -f "$config" ]] || die "$config not found (copy templates/agent-config.yaml to start)"
 
 # Parses the restricted YAML subset described in templates/agent-config.yaml into
-# tab-separated records: "list<TAB>NAME<TAB>ITEM", "has<TAB>NAME" and "fact<TAB>KEY<TAB>VALUE".
+# tab-separated records: "list<TAB>NAME<TAB>ITEM", "has<TAB>NAME" and "setting<TAB>KEY<TAB>VALUE".
 parse_config() {
   awk '
     function trim(s) { sub(/^[ \t]+/, "", s); sub(/[ \t]+$/, "", s); return s }
@@ -45,9 +46,9 @@ parse_config() {
       section = ""
       key = $0; sub(/:.*/, "", key)
       val = $0; sub(/^[^:]*:/, "", val); val = trim(val)
-      if (key == "facts") {
-        if (val != "") fail("facts must be a mapping on the following lines")
-        section = "facts"; next
+      if (key == "project") {
+        if (val != "") fail("project must be a mapping on the following lines")
+        section = "project"; next
       }
       if (key == "agents" || key == "skills" || key == "instructions") {
         if (val !~ /^\[.*\]$/) fail(key " must be an inline list such as [a, b]")
@@ -61,10 +62,10 @@ parse_config() {
       }
       fail("unknown key: " key)
     }
-    section == "facts" && /^  [a-z][a-z0-9_]*:/ {
+    section == "project" && /^  [a-z][a-z0-9_]*:/ {
       key = $0; sub(/:.*/, "", key); key = trim(key)
       val = $0; sub(/^[^:]*:/, "", val)
-      print "fact\t" key "\t" unquote(trim(val))
+      print "setting\t" key "\t" unquote(trim(val))
       next
     }
     { fail("unsupported line: " $0) }
@@ -106,10 +107,10 @@ demote() {
   '
 }
 
-# Prints $1 with every `{key}` that has a value in facts replaced by that value.
+# Prints $1 with every `{{project.<key>}}` that has a value in project replaced by that value.
 substitute() {
   local s=$1 key
-  for key in "${fact_keys[@]}"; do s=${s//"{$key}"/"${facts[$key]}"}; done
+  for key in "${setting_keys[@]}"; do s=${s//"{{project.$key}}"/"${settings[$key]}"}; done
   printf '%s' "$s"
 }
 
@@ -129,16 +130,18 @@ split_globs() {
   '
 }
 
-# Prints "in|out<TAB>KEY<TAB>FILE:LINE" for each `{key}`, where in/out tells whether it is
-# inside a fenced code block.
+# Prints "in|out<TAB>KEY<TAB>FILE:LINE<TAB>TOKEN" for each `{{project.<key>}}`, and the same with KEY "-" for each
+# `{{...}}` that mentions project in another form, where in/out tells whether it is inside a fenced code block.
 scan_placeholders() {
   awk '
     FNR == 1 { fenced = 0 }
     /^[ \t]*(```|~~~)/ { fenced = !fenced; next }
     {
       line = $0
-      while (match(line, /\{[a-z][a-z0-9_]*\}/)) {
-        printf "%s\t%s\t%s:%d\n", (fenced ? "in" : "out"), substr(line, RSTART + 1, RLENGTH - 2), FILENAME, FNR
+      while (match(line, /\{\{[^{}]*project[^{}]*\}\}/)) {
+        token = substr(line, RSTART, RLENGTH)
+        key = token ~ /^\{\{project\.[a-z][a-z0-9_]*\}\}$/ ? substr(token, 11, RLENGTH - 12) : "-"
+        printf "%s\t%s\t%s:%d\t%s\n", (fenced ? "in" : "out"), key, FILENAME, FNR, token
         line = substr(line, RSTART + RLENGTH)
       }
     }
@@ -147,8 +150,8 @@ scan_placeholders() {
 
 agents=() skills=() instructions=()
 has_instructions=false
-declare -A facts=()
-fact_keys=()
+declare -A settings=()
+setting_keys=()
 records=$(parse_config) || exit 1
 while IFS=$'\t' read -r kind name value; do
   case "$kind" in
@@ -161,9 +164,9 @@ while IFS=$'\t' read -r kind name value; do
         instructions) instructions+=("$value") ;;
       esac
       ;;
-    fact)
-      [[ -v "facts[$name]" ]] || fact_keys+=("$name")
-      facts[$name]=$value
+    setting)
+      [[ -v "settings[$name]" ]] || setting_keys+=("$name")
+      settings[$name]=$value
       ;;
   esac
 done <<<"$records"
@@ -205,14 +208,19 @@ for s in "${skills[@]}"; do
 done
 
 missing=false
-while IFS=$'\t' read -r where key location; do
-  [[ -z "$key" || -v "facts[$key]" ]] && continue
+while IFS=$'\t' read -r where key location token; do
+  [[ "$key" != - && -v "settings[$key]" ]] && continue
   location=${location#"$repo_root/"}
+  if [[ "$key" == - ]]; then
+    message="$token is not in the form {{project.<key>}} (lowercase snake_case, no spaces)"
+  else
+    message="no value for $token in .agent-config.yaml"
+  fi
   if [[ "$where" == out ]]; then
-    printf 'error: %s: no value for {%s} in facts\n' "$location" "$key" >&2
+    printf 'error: %s: %s\n' "$location" "$message" >&2
     missing=true
   else
-    warn "$location: no value for {$key} in facts (inside a code block)"
+    warn "$location: $message (inside a code block)"
   fi
 done < <(scan_placeholders "${sources[@]}")
 $missing && exit 1
@@ -280,14 +288,14 @@ render_block() {
       echo
     done
   fi
-  echo '## Project facts'
+  echo '## Project Settings'
   echo
-  echo 'Read each `{key}` in these instructions and in the skills as the value in this table.'
+  echo 'Read each `{{project.<key>}}` in these instructions and in the skills as the value of `<key>` in this table.'
   echo
   echo '| key | value |'
   echo '| --- | --- |'
-  for key in "${fact_keys[@]}"; do
-    value=${facts[$key]//|/\\|}
+  for key in "${setting_keys[@]}"; do
+    value=${settings[$key]//|/\\|}
     printf '| `%s` | %s |\n' "$key" "$value"
   done
   echo "$END_MARKER"

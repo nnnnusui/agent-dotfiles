@@ -1,3 +1,3 @@
 # Architecture
 
-- Record design decisions in `{architecture_doc}`
+- Record design decisions in `{{project.architecture_doc}}`
