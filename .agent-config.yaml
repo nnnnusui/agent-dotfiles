@@ -4,6 +4,7 @@ instructions: [general, documentation, documentation-structure, implementation-p
 skills: [plan-branch]
 project:
   documentation_language: English
+  commit_message_language: English
   architecture_doc: docs/ARCHITECTURE.md
   todo_doc: docs/TODO.md
   main_code: the shared docs (`instructions/`, `skills/`, `agents/`, `templates/`) and the install scripts (`install/`)

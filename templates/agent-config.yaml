@@ -18,6 +18,8 @@ skills: [plan-branch, typescript]
 project:
   # documentation: language of documents
   documentation_language: English
+  # git: language of commit messages
+  commit_message_language: English
   # documentation: document of structure, flow and design decisions
   architecture_doc: docs/ARCHITECTURE.md
   # documentation: document of tasks and roadmap
